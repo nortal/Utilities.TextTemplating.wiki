@@ -15,20 +15,20 @@ Usage and performance considerations:
 * This tool must be lightweight, single-dll, and have no runtime dependencies outside core .Net framework.
 * Templates are assumed to be relatively small (usually <<1MB) and can always be fully parsed before generating documents from models.
 * Same template may be used to generate more than 1 document, parse tree reuse must be possible.
-* Template outputs can be significantly lengthier due to loops - streaming write option must be present.
+
 
 ## Template syntax
 ### Syntax vision & principles
 
-Each template mimics as much as possible the desired output document (text, html, csv, ..) but may additionally contain special placeholders or commands which will inject values from model to template. Each command is recognizable by a command mode start and end marker (configurable, by default '[[' and ']]'). Example:
+Each template mimics as much as possible the desired output document (text, html, csv, ..) but may additionally contain special placeholders or commands to inject values from model to template. Each command is recognizable by a command mode start and end marker (configurable, by default '[[' and ']]'). Example:
     
-    This is output text [[This is parsed as command]] output text continues here.
+    This is output text [[SomeCommand]] output text continues here.
 
 Commands can be simple paths to a value within model in which case the entire command is simply replaced by given value. Model path may traverse to sub-objects. Example: 
 
     Hello, [[MyModel.Caller.Name]]!!!
 
-Another type of commands are functions which can perform control logic on template elements: if, loops, etc. Functions are recognizable for parenthesis which may contain parameters to given command, either from model or as constants. Also commands may have a matching end-command declaring a scope of template text as extra argument. Example:
+Another type of commands are functions which can perform control logic on template elements: if, loops, etc. Functions are recognizable for parenthesis which may contain parameters to given command, either from model or as constants. Also, commands may have a matching end-command declaring a scope of template text for that command. Example:
 
     [[if(Mymodel.MyCondition)]]
          Show this
